@@ -1,0 +1,16 @@
+<IfModule mod_mime.c>
+  AddType application/javascript .mjs
+  AddType application/json .framercms .json .lottie
+  AddType font/woff2 .woff2
+  AddType image/png .png
+  AddType image/jpeg .jpg
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ /index.html [L]
+</IfModule>
